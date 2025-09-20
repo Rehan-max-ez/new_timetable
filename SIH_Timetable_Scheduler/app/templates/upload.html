@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Department Data</title>
+</head>
+<body>
+    <h2>Upload Excel Data</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Select Department:</label><br>
+        <select name="department" required>
+            <option value="">-- Select Department --</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="MECH">MECH</option>
+            <option value="CIVIL">CIVIL</option>
+        </select>
+        <br><br>
+
+        <h3>Timetable Settings</h3>
+        <label>Days per Week:</label>
+        <input type="number" name="days_per_week" value="5" required><br><br>
+
+        <label>Periods per Day:</label>
+        <input type="number" name="periods_per_day" value="6" required><br><br>
+
+        <label>Number of Batches:</label>
+        <input type="number" name="num_batches" value="3" required><br><br>
+
+        <h3>Upload Excel Files</h3>
+        <label>Upload Teachers Data:</label><br>
+        <input type="file" name="teachers_file" accept=".xlsx" required><br><br>
+
+        <label>Upload Subjects Data:</label><br>
+        <input type="file" name="subjects_file" accept=".xlsx" required><br><br>
+
+        <label>Upload Classrooms Info:</label><br>
+        <input type="file" name="rooms_file" accept=".xlsx" required><br><br>
+
+        <button type="submit">Upload & Save</button>
+    </form>
+
+    <hr>
+    <h2>Generate Timetable</h2>
+    <form method="POST" action="/generate">
+        <label>Select Department to Generate:</label><br>
+        <select name="department_generate" required>
+            <option value="">-- Select Department --</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="MECH">MECH</option>
+            <option value="CIVIL">CIVIL</option>
+        </select>
+        <br><br>
+        <button type="submit">Generate Timetable</button>
+    </form>
+
+    <hr>
+    <h3>Download Generated Timetable</h3>
+    <ul>
+      <li><a href="/download/CSE">Download CSE Timetable</a></li>
+      <li><a href="/download/ECE">Download ECE Timetable</a></li>
+      <li><a href="/download/MECH">Download MECH Timetable</a></li>
+      <li><a href="/download/CIVIL">Download CIVIL Timetable</a></li>
+    </ul>
+</body>
+</html>

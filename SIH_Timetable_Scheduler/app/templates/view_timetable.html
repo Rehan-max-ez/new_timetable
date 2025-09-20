@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ department }} Timetable</title>
+    <style>
+        table { border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid black; padding: 5px; text-align: center; }
+        th { background-color: #ddd; }
+    </style>
+</head>
+<body>
+    <h2>{{ department }} Timetable</h2>
+
+    {% for sheet, rows in timetables.items() %}
+        {% if "_columns" not in sheet %}
+            <h3>{{ sheet }}</h3>
+            <table>
+                <tr>
+                    {% for col in timetables[sheet + "_columns"] %}
+                        <th>{{ col }}</th>
+                    {% endfor %}
+                </tr>
+                {% for row in rows %}
+                    <tr>
+                        {% for col in timetables[sheet + "_columns"] %}
+                            <td>{{ row[col] }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+    {% endfor %}
+</body>
+</html>

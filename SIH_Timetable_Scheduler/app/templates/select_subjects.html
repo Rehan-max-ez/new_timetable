@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Subjects - {{ department|upper }}</title>
+</head>
+<body>
+    <h2>Select Subjects for {{ department|upper }}</h2>
+    <form method="POST">
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Lecture</th>
+                <th>Lab</th>
+                <th>Tutorial</th>
+            </tr>
+            {% for subj in subjects %}
+            <tr>
+                <td>{{ subj.code }}</td>
+                <td>{{ subj.name }}</td>
+                <td>
+                    <input type="checkbox" name="{{ subj.code }}_Lecture_check" value="1">
+                    Hours: <input type="number" name="{{ subj.code }}_Lecture_hours" min="0" value="0">
+                </td>
+                <td>
+                    <input type="checkbox" name="{{ subj.code }}_Lab_check" value="1">
+                    Hours: <input type="number" name="{{ subj.code }}_Lab_hours" min="0" value="0">
+                </td>
+                <td>
+                    <input type="checkbox" name="{{ subj.code }}_Tutorial_check" value="1">
+                    Hours: <input type="number" name="{{ subj.code }}_Tutorial_hours" min="0" value="0">
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <br>
+        <button type="submit">Save Selection</button>
+    </form>
+</body>
+</html>
